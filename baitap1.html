@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carousel Image</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+/* Khung carousel */
+.carousel {
+  position: relative;
+  width: 80%;
+  max-width: 600px;
+  overflow: hidden;
+}
+
+/* Track chứa các slide */
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+/* Ảnh */
+.carousel-track img {
+  width: 100%;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+/* Nút điều khiển */
+button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.6);
+  color: white;
+  border: none;
+  font-size: 24px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  button {
+    font-size: 18px;
+    padding: 6px 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="carousel">
+  <div class="carousel-track" id="track">
+    <img src="C:\ltw\704-231A010414\img\z7493855643724_b28902cb000f2a198fe77592f453b5b4.jpg">
+    <img src="C:\ltw\704-231A010414\img\z7493857824085_0222788e8e9b023c9044a7e909c6b882.jpg">
+    <img src="C:\ltw\704-231A010414\img\z7493858905707_ceb8377cc3c83025e6298296da72fa54.jpg">
+    <img src="C:\ltw\704-231A010414\img\z7493859763820_cdb675ec7120e47e20b5f1a38c4ec3c9.jpg">
+    <img src="C:\ltw\704-231A010414\img\z7493861137410_f036c3f85d5acc3f57205d7ba2cde972.jpg">
+    <img src="C:\ltw\704-231A010414\img\z7493863219312_2079456e9a45d00c79a1394f565f377c.jpg">
+  </div>
+
+  <button class="prev" onclick="prevSlide()">❮</button>
+  <button class="next" onclick="nextSlide()">❯</button>
+</div>
+
+<script>
+let index = 0;
+const track = document.getElementById("track");
+const slides = document.querySelectorAll(".carousel-track img");
+const total = slides.length;
+
+/* Hiển thị slide theo index */
+function updateSlide() {
+  track.style.transform = `translateX(-${index * 100}%)`;
+}
+
+/* Slide tiếp theo */
+function nextSlide() {
+  index = (index + 1) % total;
+  updateSlide();
+}
+
+/* Slide trước đó */
+function prevSlide() {
+  index = (index - 1 + total) % total;
+  updateSlide();
+}
+
+/* Tự động chạy sau 3 giây */
+setInterval(nextSlide, 3000);
+</script>
+
+</body>
+</html>
